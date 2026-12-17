@@ -1,23 +1,30 @@
 {
-  "name": "douyin-video-downloader",
-  "version": "0.2.0",
+  "name": "universal-media-downloader",
+  "version": "0.2.1",
   "private": true,
-  "description": "Standalone MV3 browser extension & userscript for downloading videos/media across Douyin and other platforms",
+  "description": "Universal Media Downloader: standalone MV3 browser extension and userscript for downloading authorized videos and media across supported platforms",
   "license": "MIT",
   "author": "YG",
   "scripts": {
     "build": "node build.js",
-    "test": "node --test tests/arbiter.test.js tests/preferences.test.js tests/downloader.test.js tests/adapters.test.js tests/build.test.js",
+    "test": "node --test tests/arbiter.test.js tests/preferences.test.js tests/downloader.test.js tests/adapters.test.js tests/twitter.test.js tests/build.test.js",
     "test:build": "node build.js && node --test tests/"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/yloong0116-png/douyin-video-downloader.git"
+    "url": "https://github.com/KaitoEcho/universal-media-downloader.git"
   },
   "keywords": [
     "userscript",
     "douyin",
+    "bilibili",
+    "xiaohongshu",
+    "youtube",
+    "tiktok",
+    "chrome-extension",
+    "twitter",
+    "x",
     "tampermonkey",
-    "downloader"
+    "media-downloader"
   ]
 }

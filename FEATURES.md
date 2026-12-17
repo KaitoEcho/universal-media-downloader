@@ -2,21 +2,19 @@
 
 | 功能 | 状态 | 位置 |
 |---|---|---|
-| 下载面板挂载（右下 ⬇） | 已实现，本机实测 | src/ui/panel.js |
-| 六类资源勾选 | 已实现 | src/ui/panel.js |
-| 默认只勾视频/图文 | 已实现，单元测试覆盖 | src/storage/preferences.js |
-| 默认值保存 / 恢复默认 | 已实现 | src/ui/panel.js + storage |
-| 跨页面作品识别 | 已实现 | src/adapters/douyin.js |
-| 冲突拒绝 / 无法识别拒绝 | 已实现，单元测试覆盖 | src/core/arbiter.js |
-| 任务级冻结 | 已实现 | src/core/resolver.js |
-| 解析 → 组装 → 落盘 | 已实现 | src/core/downloader.js |
-| 文案 .txt | 已实现 | src/core/downloader.js |
-| 多图作品序号命名 | 已实现 | src/core/downloader.js |
+| MV3 独立扩展 + Userscript 双构建 | 已实现；MV3 本机真实下载验证 | build.js、src/extension/ |
+| 页面悬浮 ⬇ 与扩展 popup 双入口 | 已实现 | src/ui/panel.js、src/extension/popup.* |
+| 抖音六类资源勾选、默认值保存、任务冻结 | 已实现；旧版单元/真实页面证据，v0.2.1 未重新逐项下载 | src/adapters/douyin.js、src/core/ |
+| 抖音解析接口补充 | 依赖第三方 parse.rcuts.com | src/core/downloader.js |
+| B 站／小红书／快手／微博／TikTok／YouTube 适配 | 已实现；本轮未逐一真站复验 | src/adapters/ |
+| 网络媒体嗅探与原生下载 | 已实现；依赖页面实际请求可观察的媒体 | src/extension/background.js |
+| X / Twitter 首页、详情页原生视频识别 | 已修复；首页归属规则有基于真实 DOM 的单测，详情页真站验证 | src/adapters/twitter.js |
+| X / Twitter 渐进式 MP4 解析 | 已实现并真站验证 | src/adapters/twitter.js、tests/twitter.test.js |
+| X / Twitter 真实下载 | **已实测**：MV3 扩展下载 2,403,607 B，`ffprobe` 识别 H.264+AAC/13.168s | dist/extension/ |
+| X Userscript 路径 | 同一解析/下载引擎过 VM 流水线；未在 Tampermonkey 中单独复验 | dist/universal-media-downloader.user.js（旧文件名副本兼容） |
 
-## 未验证（不得当作通过）
+## 明确边界
 
-- 六类资源**逐项真实下载**（本仓库只做了构建与单元测试，未在真实账号下逐项跑）
-- Tampermonkey / Violentmonkey 双环境实测（只在构建层面确认 header 合法）
-- 抖音改版后的选择器有效性
-
-> 原桌面版在 2026-11-25 做过页面识别矩阵实测（详情页/主页浮层/搜索浮层/无作品页），结论记录在桌面版仓库；本独立版沿用同一套识别代码，但**未独立重跑该矩阵**。
+- X 只解析嵌入数据接口返回的公开可用、带渐进式 MP4 的推文；受保护、年龄/地区限制、被删除、仅 HLS/DRM 或接口限流的情况不保证成功。
+- HLS 分片不会冒充完整视频；现有嗅探列表对分片/纯 MSE 仍不等同于下载可播放成片。
+- 扩展沙箱只写浏览器默认下载目录。

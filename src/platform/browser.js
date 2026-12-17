@@ -2,7 +2,7 @@
 (function (global) {
   'use strict';
   var DVD = global.DVD = global.DVD || {};
-  DVD.VERSION = DVD.VERSION || '0.2.0';
+  DVD.VERSION = DVD.VERSION || '0.2.1';
 
   var hasExt = typeof chrome !== 'undefined' && !!(chrome.runtime && chrome.runtime.id && chrome.runtime.sendMessage);
   var hasGM = !hasExt && typeof GM_setValue === 'function';

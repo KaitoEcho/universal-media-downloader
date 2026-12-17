@@ -237,7 +237,7 @@
       openPanel();
     });
     document.body.appendChild(btn);
-    console.log('[DVD] v' + (DVD.VERSION || '0.2.0') + ' mounted env=' + DVD.platform.env);
+    console.log('[DVD] v' + (DVD.VERSION || '0.2.1') + ' mounted env=' + DVD.platform.env);
   }
 
   /* 监听来自扩展 Popup 的消息，支持在弹窗里直接解析和触发下载 */

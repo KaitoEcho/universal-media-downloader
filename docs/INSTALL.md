@@ -15,6 +15,6 @@
 1. 先安装 Tampermonkey 或 Violentmonkey 浏览器扩展。
 2. 点击直链即可自动弹出安装页：
 
-   https://github.com/yloong0116-png/douyin-video-downloader/raw/main/dist/douyin-video-downloader.user.js
+   https://github.com/KaitoEcho/universal-media-downloader/raw/main/dist/universal-media-downloader.user.js
 
 3. 确认安装后，打开抖音、B站、小红书或任意带视频的网页即可使用。

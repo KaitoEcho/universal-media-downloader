@@ -1,4 +1,4 @@
-/* 零依赖构建：同时生成独立浏览器扩展 (dist/extension/) 与 Userscript (dist/douyin-video-downloader.user.js) */
+/* 零依赖构建：同时生成独立浏览器扩展 (dist/extension/) 与 Userscript (dist/universal-media-downloader.user.js + 旧名兼容副本) */
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
@@ -31,11 +31,11 @@ const body = ORDER.map(f => {
 
 /* 1. 构建 Userscript */
 const header = `// ==UserScript==
-// @name         Douyin Video Downloader
-// @name:zh-CN   全网视频下载器 (抖音 / B站 / 小红书 / 通用)
-// @namespace    https://github.com/yloong0116-png/douyin-video-downloader
+// @name         Universal Media Downloader
+// @name:zh-CN   通用媒体下载器
+// @namespace    https://github.com/KaitoEcho/universal-media-downloader
 // @version      ${pkg.version}
-// @description  Save videos, images, music, covers, avatars and captions across Douyin and other platforms
+// @description  Download authorized videos and media across supported platforms
 // @author       YG
 // @license      MIT
 // @match        https://www.douyin.com/*
@@ -64,8 +64,10 @@ const header = `// ==UserScript==
 
 const distDir = path.join(__dirname, 'dist');
 fs.mkdirSync(distDir, { recursive: true });
-const userJsPath = path.join(distDir, 'douyin-video-downloader.user.js');
+const userJsPath = path.join(distDir, 'universal-media-downloader.user.js');
 fs.writeFileSync(userJsPath, header + body, 'utf8');
+/* 兼容已安装的旧 Userscript：旧 raw URL 继续拿到新构建，避免自动更新 404。 */
+fs.copyFileSync(userJsPath, path.join(distDir, 'douyin-video-downloader.user.js'));
 
 /* 2. 构建独立浏览器扩展 (Manifest V3) */
 const extDir = path.join(distDir, 'extension');
@@ -83,7 +85,7 @@ fs.writeFileSync(path.join(extDir, 'manifest.json'), JSON.stringify(manifest, nu
   );
 });
 
-const contentBanner = '/* Universal Video Downloader v' + pkg.version + ' (Standalone MV3 Extension) */\n' +
+const contentBanner = '/* Universal Media Downloader v' + pkg.version + ' (Standalone MV3 Extension) */\n' +
   'window.DVD = window.DVD || {}; window.DVD.VERSION = ' + JSON.stringify(pkg.version) + ';\n';
 fs.writeFileSync(path.join(extDir, 'content.js'), contentBanner + body, 'utf8');
 
@@ -150,5 +152,5 @@ function makeIconPng(size) {
   fs.writeFileSync(path.join(iconsDir, 'icon' + sz + '.png'), makeIconPng(sz));
 });
 
-console.log('built dist/douyin-video-downloader.user.js ' + fs.statSync(userJsPath).size + ' bytes');
+console.log('built dist/universal-media-downloader.user.js ' + fs.statSync(userJsPath).size + ' bytes (+ legacy filename copy)');
 console.log('built dist/extension/ (MV3 standalone extension) v' + pkg.version);
